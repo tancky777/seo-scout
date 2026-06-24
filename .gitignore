@@ -12,9 +12,6 @@ build/
 .venv/
 venv/
 
-# Output
-output/
-
 # IDE
 .vscode/
 .idea/
