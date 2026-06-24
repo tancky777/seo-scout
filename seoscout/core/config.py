@@ -6,6 +6,10 @@ Data is stored under OUTPUT_DIR/<project_name>/ for isolation.
 """
 
 import os
+import glob
+import shutil
+import site
+import sys
 from dotenv import load_dotenv
 
 
@@ -58,6 +62,7 @@ class Config:
     YOUTUBE_EXTRACT_WORKERS = 15
     YOUTUBE_RETRIES = 3
     YOUTUBE_TIMEOUT = 180
+    YTDLP_PATH = "yt-dlp"
 
     # ============================================================
     # Web configuration
@@ -161,6 +166,7 @@ class Config:
         cls.YOUTUBE_EXTRACT_WORKERS = int(os.getenv("YOUTUBE_TRANSCRIPT_WORKERS", "15"))
         cls.YOUTUBE_RETRIES = int(os.getenv("YOUTUBE_TRANSCRIPT_RETRIES", "3"))
         cls.YOUTUBE_TIMEOUT = int(os.getenv("YOUTUBE_SEARCH_TIMEOUT", "180"))
+        cls.YTDLP_PATH = cls._resolve_ytdlp_path(os.getenv("YTDLP_PATH", ""))
 
         # Web
         cls.WEB_SEARCH_TOP_N = int(os.getenv("WEB_SEARCH_TOP_N", "10"))
@@ -201,6 +207,35 @@ class Config:
         )
 
         cls._initialized = True
+
+    @classmethod
+    def _resolve_ytdlp_path(cls, configured_path: str) -> str:
+        """Resolve yt-dlp even when the user Scripts directory is not on PATH."""
+        candidates = []
+        if configured_path:
+            candidates.append(configured_path)
+
+        path_hit = shutil.which("yt-dlp") or shutil.which("yt-dlp.exe")
+        if path_hit:
+            candidates.append(path_hit)
+
+        candidates.extend([
+            os.path.join(site.USER_BASE, "Scripts", "yt-dlp.exe"),
+            os.path.join(os.getenv("APPDATA", ""), "Python", "Python*", "Scripts", "yt-dlp.exe"),
+            os.path.join(os.getenv("LOCALAPPDATA", ""), "Programs", "Python", "Python*", "Scripts", "yt-dlp.exe"),
+            os.path.join(os.path.dirname(sys.executable), "Scripts", "yt-dlp.exe"),
+            os.path.join(os.path.dirname(sys.executable), "yt-dlp.exe"),
+        ])
+
+        for candidate in candidates:
+            if not candidate:
+                continue
+            expanded = os.path.expandvars(os.path.expanduser(candidate))
+            for match in glob.glob(expanded):
+                if os.path.isfile(match):
+                    return match
+
+        return configured_path or "yt-dlp"
 
     @classmethod
     def get_proxy_url(cls) -> str:

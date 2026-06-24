@@ -19,6 +19,17 @@ import sys
 from . import __version__
 
 
+def _configure_console_encoding():
+    """Avoid Windows console crashes when status output contains Unicode."""
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def _derive_project(keywords_file: str) -> str:
     """Derive project name from topic_name in JSON, or fall back to filename."""
     try:
@@ -34,6 +45,8 @@ def _derive_project(keywords_file: str) -> str:
 
 
 def main():
+    _configure_console_encoding()
+
     parser = argparse.ArgumentParser(
         prog="seoscout",
         description="Keyword research, content collection, article generation & translation CLI for SEO"

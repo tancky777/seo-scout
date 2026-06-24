@@ -42,6 +42,14 @@ def load_prompt_template(prompt_path: str = None) -> str:
         return f.read()
 
 
+def render_prompt_template(template: str, values: dict) -> str:
+    """Render only supported variables so literal MDX/JSON braces stay intact."""
+    rendered = template
+    for key, value in values.items():
+        rendered = rendered.replace("{" + key + "}", value)
+    return rendered
+
+
 def clean_llm_output(content: str) -> str:
     """Strip code fences and trim."""
     content = content.strip()
@@ -174,11 +182,11 @@ async def run_generate(
         current_date = datetime.now().strftime('%Y-%m-%d')
         cat_slug_final = cat_slug if category else "general"
 
-        prompt = prompt_template.format(
-            merged_data=merged_json,
-            current_date=current_date,
-            category=cat_slug_final,
-        )
+        prompt = render_prompt_template(prompt_template, {
+            'merged_data': merged_json,
+            'current_date': current_date,
+            'category': cat_slug_final,
+        })
 
         prompts.append((prompt, {'keyword': keyword, 'slug': slug, 'output_path': output_path}))
 

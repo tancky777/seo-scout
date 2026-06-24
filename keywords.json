@@ -1,0 +1,77 @@
+{
+  "topic_name": "Evomon",
+  "content_page_count_after_merge": 40,
+  "categories": [
+    {
+      "category": "codes",
+      "keywords": ["evomon code"]
+    },
+    {
+      "category": "tier list",
+      "keywords": ["evomon tier list", "evomon team"]
+    },
+    {
+      "category": "guide",
+      "keywords": [
+        "evomon beginner guide",
+        "evomon level up",
+        "evomon shiny hunting",
+        "evomon boss guide",
+        "evomon money method",
+        "evomon how to fly",
+        "evomon how to get gear",
+        "evomon nature",
+        "evomon spe spa"
+      ]
+    },
+    {
+      "category": "evolution",
+      "keywords": [
+        "evomon evolutions",
+        "evomon starter evolutions",
+        "evomon mopebun evolution",
+        "evomon blazgrowl evolution"
+      ]
+    },
+    {
+      "category": "stones",
+      "keywords": [
+        "evomon evolution stone",
+        "evomon fairy stone",
+        "evomon grass elemental stone",
+        "evomon universal stone",
+        "evomon stone farm",
+        "evomon ground stone"
+      ]
+    },
+    {
+      "category": "eggs",
+      "keywords": [
+        "evomon egg",
+        "evomon how to hatch egg",
+        "evomon prismatic egg",
+        "evomon stardrift egg"
+      ]
+    },
+    {
+      "category": "monsters",
+      "keywords": [
+        "evomon list",
+        "evomon starters",
+        "evomon best starter pet",
+        "evomon blazpup",
+        "evomon stardrift",
+        "evomon arcapex",
+        "evomon spikub",
+        "evomon lavarock",
+        "evomon starloop",
+        "evomon astraknight",
+        "evomon pet types"
+      ]
+    },
+    {
+      "category": "resources",
+      "keywords": ["evomon discord", "evomon trello", "evomon reddit"]
+    }
+  ]
+}

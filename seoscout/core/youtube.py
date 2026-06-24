@@ -7,6 +7,7 @@ YouTube 搜索和提取模块
 import asyncio
 import subprocess
 import json
+import os
 import re
 from typing import List, Dict, Tuple
 from youtube_transcript_api import YouTubeTranscriptApi
@@ -172,7 +173,7 @@ class YouTube:
 
         # 构建命令
         cmd = [
-            "yt-dlp",
+            self.config.YTDLP_PATH,
             search_query,
             "--skip-download",
             "--dump-json",
@@ -187,11 +188,18 @@ class YouTube:
             cmd.extend(["--proxy", proxy_url])
 
         # 执行命令
-        proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
-        )
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE
+            )
+        except FileNotFoundError as e:
+            configured = os.getenv("YTDLP_PATH")
+            hint = "Set YTDLP_PATH in .env to the full yt-dlp.exe path."
+            if configured:
+                hint = f"YTDLP_PATH does not exist: {configured}"
+            raise Exception(f"yt-dlp not found. {hint}") from e
 
         try:
             stdout, stderr = await asyncio.wait_for(
